@@ -4,8 +4,8 @@ export const SITE = {
   email: 'hayotcamille@gmail.com',
   /**
    * URL publique du site, sans « / » final (ex. 'https://www.mon-domaine.fr').
-   * À renseigner une fois le nom de domaine choisi : active les balises canonical,
-   * hreflang et og:url (référencement).
+   * À renseigner une fois le nom de domaine choisi : active les balises canonical
+   * et og:url (référencement).
    */
   url: '',
   /** Liens externes : laisser vide pour les masquer. */
@@ -26,11 +26,3 @@ export const CLIENTS: { name: string; logo: string }[] = [
   { name: 'Free', logo: '' },
   { name: 'My Simply Agenda', logo: '' },
 ];
-
-export const LANGS = ['fr', 'en'] as const;
-export type Lang = (typeof LANGS)[number];
-export const DEFAULT_LANG: Lang = 'fr';
-
-export function isLang(value: unknown): value is Lang {
-  return typeof value === 'string' && (LANGS as readonly string[]).includes(value);
-}

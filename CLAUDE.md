@@ -5,7 +5,7 @@ Site vitrine / portfolio personnel pour développer mon activité freelance.
 Cible principale : **dirigeants de PME et responsables métier** (pas des recruteurs techniques).
 Le site doit les convaincre de me confier un projet au **forfait**, en **100 % remote**.
 
-Inspiration visuelle : https://tahatoufik.dev/fr (design épuré, sections claires, site multilingue).
+Inspiration visuelle : https://tahatoufik.dev/fr (design épuré, sections claires).
 Ne pas copier le contenu ni le design à l'identique : s'en inspirer pour la structure et l'ambiance.
 
 ## Qui je suis
@@ -48,7 +48,7 @@ textuelles** (problème → solution → impact), avec schémas d'architecture o
 ## Ton et rédaction
 - Messages courts, directs, centrés sur l'**impact métier**, sans jargon technique dans les sections destinées aux clients
 - La stack technique apparaît, mais en second plan (après les résultats)
-- Site en français et en anglais
+- Site **uniquement en français** (public francophone) : pas de version anglaise
 
 ## Code couleur
 Couleurs extraites de ma bannière LinkedIn et de ma photo de profil

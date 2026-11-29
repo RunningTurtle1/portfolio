@@ -1,30 +1,36 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SiteContent } from '../i18n/content.model';
 import { SITE } from '../site.config';
-import { Icon } from '../shared/icon';
+import { Icon, IconName } from '../shared/icon';
 
 @Component({
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, Icon],
   template: `
-    @let h = content().hero;
     <section class="dot-panel pb-16 pt-32 sm:pb-24 sm:pt-40" aria-labelledby="hero-title">
       <div class="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
         <div>
-          <p class="text-sm font-bold uppercase tracking-[0.14em] text-text-muted">{{ h.eyebrow }}</p>
-          <h1 id="hero-title" class="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-primary sm:text-5xl xl:text-6xl">
-            {{ h.titleLine1 }}<br />
-            <span class="text-secondary">{{ h.titleLine2 }}</span>
+          <p class="text-sm font-bold uppercase tracking-[0.14em] text-text-muted">
+            Camille Hayot · Développeur indépendant
+          </p>
+          <h1
+            id="hero-title"
+            class="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-primary sm:text-5xl xl:text-6xl"
+          >
+            Moins de temps perdu,<br />
+            <span class="text-secondary">plus de valeur créée.</span>
           </h1>
           <p class="mt-6 text-xl text-text-muted sm:text-2xl">
-            {{ h.subtitle }} <strong class="font-bold text-primary">{{ h.subtitleStrong }}</strong>
+            Le temps est précieux. <strong class="font-bold text-primary">Automatisez-le.</strong>
           </p>
-          <p class="mt-4 max-w-xl text-base leading-relaxed text-text sm:text-lg">{{ h.lead }}</p>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-text sm:text-lg">
+            Formé à la comptabilité et au contrôle de gestion, je conçois des outils pensés pour
+            votre rentabilité et votre trésorerie, pas seulement pour la technique.
+          </p>
 
           <ul class="mt-8 flex flex-wrap gap-3">
-            @for (pill of h.pills; track pill.label) {
+            @for (pill of pills; track pill.label) {
               <li
                 class="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold sm:text-base"
                 [class]="
@@ -47,14 +53,14 @@ import { Icon } from '../shared/icon';
               class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-bold text-surface shadow-soft transition-colors hover:bg-primary-hover"
             >
               <app-icon name="mail" [size]="18" />
-              {{ h.ctaPrimary }}
+              Contactez-moi, on discute
             </a>
             <a
               routerLink="."
               fragment="etudes-de-cas"
               class="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface px-6 py-3.5 font-bold text-primary transition-colors hover:border-secondary hover:text-secondary"
             >
-              {{ h.ctaSecondary }}
+              Voir des projets
               <app-icon name="arrow-right" [size]="18" />
             </a>
           </div>
@@ -62,8 +68,10 @@ import { Icon } from '../shared/icon';
 
         <!-- Schéma : tâches répétitives → automatisation → temps gagné -->
         <div class="flex flex-col gap-6">
-          <ol class="flex items-start justify-between rounded-3xl bg-surface p-6 shadow-card sm:p-8">
-            @for (step of h.flow; track step.label; let last = $last) {
+          <ol
+            class="flex items-start justify-between rounded-3xl bg-surface p-6 shadow-card sm:p-8"
+          >
+            @for (step of flow; track step.label; let last = $last) {
               <li class="flex flex-1 flex-col items-center text-center">
                 <span
                   class="flex items-center justify-center rounded-full"
@@ -75,12 +83,18 @@ import { Icon } from '../shared/icon';
                 >
                   <app-icon [name]="step.icon" [size]="step.featured ? 28 : 24" />
                 </span>
-                <span class="mt-4 text-sm font-semibold leading-snug" [class]="step.featured ? 'text-primary' : 'text-text-muted'">
+                <span
+                  class="mt-4 text-sm font-semibold leading-snug"
+                  [class]="step.featured ? 'text-primary' : 'text-text-muted'"
+                >
                   {{ step.label }}
                 </span>
               </li>
               @if (!last) {
-                <li aria-hidden="true" class="mt-7 h-0 w-6 shrink-0 border-t-2 border-dashed border-secondary/40 sm:w-10"></li>
+                <li
+                  aria-hidden="true"
+                  class="mt-7 h-0 w-6 shrink-0 border-t-2 border-dashed border-secondary/40 sm:w-10"
+                ></li>
               }
             }
           </ol>
@@ -89,22 +103,30 @@ import { Icon } from '../shared/icon';
             [href]="mailto"
             class="group flex items-center gap-4 rounded-3xl bg-surface p-5 shadow-card transition-transform hover:-translate-y-0.5 sm:p-6"
           >
-            <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-background-alt text-secondary">
+            <span
+              class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-background-alt text-secondary"
+            >
               <app-icon name="mail" [size]="22" />
             </span>
             <span class="min-w-0">
-              <span class="block font-bold text-primary">{{ h.contactCardTitle }}</span>
-              <span class="block truncate font-semibold text-secondary group-hover:underline">{{ email }}</span>
+              <span class="block font-bold text-primary">Contactez-moi, on discute !</span>
+              <span class="block truncate font-semibold text-secondary group-hover:underline">{{
+                email
+              }}</span>
             </span>
           </a>
 
           <dl class="grid grid-cols-3 gap-3">
-            @for (stat of h.stats; track stat.label) {
+            @for (stat of stats; track stat.label) {
               <div class="rounded-2xl bg-surface/80 p-4 text-center">
                 <dt class="sr-only">{{ stat.label }}</dt>
                 <dd>
-                  <span class="block text-lg font-extrabold text-primary sm:text-xl">{{ stat.value }}</span>
-                  <span class="mt-1 block text-xs leading-snug text-text-muted">{{ stat.label }}</span>
+                  <span class="block text-lg font-extrabold text-primary sm:text-xl">{{
+                    stat.value
+                  }}</span>
+                  <span class="mt-1 block text-xs leading-snug text-text-muted">{{
+                    stat.label
+                  }}</span>
                 </dd>
               </div>
             }
@@ -115,7 +137,25 @@ import { Icon } from '../shared/icon';
   `,
 })
 export class Hero {
-  readonly content = input.required<SiteContent>();
   protected readonly email = SITE.email;
   protected readonly mailto = `mailto:${SITE.email}`;
+
+  protected readonly pills: { icon: IconName; label: string; featured?: boolean }[] = [
+    { icon: 'zap', label: 'Automatisation', featured: true },
+    { icon: 'monitor', label: 'Refonte de site web' },
+    { icon: 'gauge', label: 'Optimisation' },
+  ];
+
+  /** Schéma : tâches répétitives → automatisation → temps gagné. */
+  protected readonly flow: { icon: IconName; label: string; featured?: boolean }[] = [
+    { icon: 'clock', label: 'Tâches répétitives' },
+    { icon: 'zap', label: 'Automatisation', featured: true },
+    { icon: 'trending-up', label: 'Temps gagné' },
+  ];
+
+  protected readonly stats = [
+    { value: '7+ ans', label: "d'expérience" },
+    { value: '2 à 3 sem.', label: 'pour une première version' },
+    { value: '100 %', label: 'à distance, au forfait' },
+  ];
 }
