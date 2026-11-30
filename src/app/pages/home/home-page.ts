@@ -1,9 +1,11 @@
+import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Seo } from '../../shared/seo';
 import { SiteHeader } from '../../sections/site-header';
 import { Hero } from '../../sections/hero';
 import { Trust } from '../../sections/trust';
+import { Needs } from '../../sections/needs';
 import { Services } from '../../sections/services';
 import { CaseStudies } from '../../sections/case-studies';
 import { Method } from '../../sections/method';
@@ -19,6 +21,7 @@ import { SiteFooter } from '../../sections/site-footer';
     SiteHeader,
     Hero,
     Trust,
+    Needs,
     Services,
     CaseStudies,
     Method,
@@ -37,6 +40,7 @@ import { SiteFooter } from '../../sections/site-footer';
     <main id="contenu" class="font-sans">
       <app-hero />
       <app-trust />
+      <app-needs />
       <app-services />
       <app-case-studies />
       <app-method />
@@ -49,5 +53,7 @@ import { SiteFooter } from '../../sections/site-footer';
 export class HomePage {
   constructor() {
     inject(Seo).apply();
+    // Le routeur ignore scroll-padding-top : décaler les ancres sous l'en-tête fixe (5rem).
+    inject(ViewportScroller).setOffset([0, 80]);
   }
 }

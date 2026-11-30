@@ -18,11 +18,12 @@ export const SITE = {
 
 /**
  * Bandeau « Ils m'ont fait confiance ».
- * Déposer les logos dans public/images/logos/ (SVG ou PNG à fond transparent) et indiquer le chemin
+ * Déposer les logos dans public/images/logos/ (WebP à fond transparent, ~96 px de haut) et indiquer le chemin
  * dans `logo`. Tant que `logo` est vide, le nom s'affiche en texte.
  * Ne pas ajouter l'employeur actuel sans accord explicite (voir CLAUDE.md).
  */
 export const CLIENTS: { name: string; logo: string }[] = [
-  { name: 'Free', logo: '' },
-  { name: 'My Simply Agenda', logo: '' },
+  { name: 'Free', logo: '/images/logos/free.webp' },
+  { name: 'My Simply Agenda', logo: '/images/logos/my-simply-agenda.webp' },
+  { name: 'Ziwo', logo: '/images/logos/ziwo.webp' },
 ];
