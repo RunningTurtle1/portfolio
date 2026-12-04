@@ -53,9 +53,40 @@ import { SectionHeading } from './section-heading';
                   </li>
                 }
               </ul>
+
+              <!-- L'offre au forfait : prix et contenu -->
+              <div class="mt-auto pt-6">
+                <div class="rounded-2xl bg-background-alt p-4">
+                  <p class="text-xs font-bold uppercase tracking-[0.12em] text-text-muted">
+                    Au forfait
+                  </p>
+                  <p class="mt-1 text-lg font-extrabold text-primary">
+                    {{ service.price ? 'À partir de ' + service.price : 'Prix fixe annoncé avant de démarrer' }}
+                  </p>
+                  <p class="mt-1 text-sm leading-snug text-text-muted">{{ service.offer }}</p>
+                </div>
+              </div>
             </article>
           }
         </div>
+
+        <!-- Comment ça démarre -->
+        <p
+          class="mx-auto mt-10 flex max-w-3xl items-start gap-3 rounded-2xl bg-background-alt p-5 text-text sm:items-center"
+        >
+          <span
+            class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-secondary shadow-soft"
+          >
+            <app-icon name="clock" [size]="20" />
+          </span>
+          <span>
+            <strong class="font-bold text-primary">Tout commence par un échange offert de 30 minutes.</strong>
+            On regarde votre besoin ensemble, puis je vous envoie un devis au forfait : périmètre,
+            délai et prix fixés avant de démarrer.
+          </span>
+        </p>
+        <!-- Auto-entrepreneur en franchise de TVA : à passer en « HT » si le plafond est dépassé -->
+        <p class="mt-3 text-center text-xs text-text-muted">TVA non applicable, art. 293 B du CGI.</p>
       </div>
     </section>
   `,
@@ -66,6 +97,10 @@ export class Services {
     title: string;
     pitch: string;
     benefits: string[];
+    /** Prix d'appel affiché « À partir de … » (ex. '2 500 €', TVA non applicable). Vide : « Prix fixe annoncé avant de démarrer ». */
+    price: string;
+    /** Ce que contient le forfait, en une phrase. */
+    offer: string;
     featured?: boolean;
   }[] = [
     {
@@ -78,6 +113,8 @@ export class Services {
         'Vos outils (CRM, facturation, paiement…) connectés',
         'Tableaux Excel et papier remplacés par une application',
       ],
+      price: '2 500 €', // espaces insécables : le prix ne se coupe pas
+      offer: 'Une première version utilisable en 2 à 3 semaines, sur le processus qui vous coûte le plus.',
       featured: true,
     },
     {
@@ -90,6 +127,8 @@ export class Services {
         'Vos textes et vos pages modifiables par vous-même, sans développeur',
         'Vos contenus et votre référencement actuel conservés lors de la migration',
       ],
+      price: '2 500 €', // espaces insécables : le prix ne se coupe pas
+      offer: 'Maquette, développement, migration de vos contenus et mise en ligne.',
     },
     {
       icon: 'gauge',
@@ -101,6 +140,8 @@ export class Services {
         'Des corrections priorisées selon leur impact sur votre activité',
         'Des gains mesurés avant / après (temps de réponse, incidents)',
       ],
+      price: '2 500 €', // espaces insécables : le prix ne se coupe pas
+      offer: 'L’audit et son plan d’action chiffré. Les corrections font l’objet d’un second forfait.',
     },
   ];
 }

@@ -39,7 +39,9 @@ textuelles** (problème → solution → impact), avec schémas d'architecture o
 
 ## Arguments commerciaux
 - Première version utilisable livrée en **2 à 3 semaines** (préciser ce que contient une « première version »)
-- Missions au forfait, périmètre et budget fixés
+- Missions au forfait, périmètre et budget fixés : l'offre est présentée **dès la section Services**
+  (prix « à partir de » et contenu du forfait sur chaque carte)
+- Premier échange de 30 minutes offert, puis devis au forfait
 - 100 % remote, en français ou en anglais : à mentionner **uniquement dans « À propos »**,
   jamais dans le hero, les services ou la méthode (critère qui peut faire fuir des prospects
   avec qui un compromis aurait été possible)

@@ -79,7 +79,7 @@ export class Contact {
   protected readonly email = SITE.email;
   protected readonly mailto = `mailto:${SITE.email}`;
   protected readonly reassurance = [
-    'Échange sans engagement',
+    'Premier échange offert (30 min)',
     'Devis au forfait',
     'Français ou anglais',
   ];
