@@ -16,7 +16,7 @@ import { Icon, IconName } from '../shared/icon';
           </p>
           <h1
             id="hero-title"
-            class="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-primary sm:text-5xl xl:text-6xl"
+            class="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-primary sm:text-5xl xl:text-[3.5rem]"
           >
             Moins de temps perdu,<br />
             <span class="text-secondary">plus de valeur créée.</span>
@@ -29,6 +29,7 @@ import { Icon, IconName } from '../shared/icon';
             votre rentabilité et votre trésorerie, pas seulement pour la technique.
           </p>
           <p class="mt-3 text-sm font-semibold text-text-muted">
+            <span class="whitespace-nowrap text-primary">Plus de 7 ans d’expérience&nbsp;:</span>{{ ' ' }}
             @for (tech of stack; track tech; let last = $last) {
               <span class="whitespace-nowrap">{{ tech }}</span>@if (!last) { · }
             }
@@ -116,21 +117,20 @@ import { Icon, IconName } from '../shared/icon';
             </p>
           </div>
 
-          <dl class="grid grid-cols-2 gap-4">
-            @for (stat of stats; track stat.label) {
-              <div class="rounded-2xl bg-surface/80 p-4 text-center">
-                <dt class="sr-only">{{ stat.label }}</dt>
-                <dd>
-                  <span class="block text-lg font-extrabold text-primary sm:text-xl">{{
-                    stat.value
-                  }}</span>
-                  <span class="mt-1 block text-xs leading-snug text-text-muted">{{
-                    stat.label
-                  }}</span>
-                </dd>
-              </div>
-            }
-          </dl>
+          <!-- La promesse : une première version en 2 à 3 semaines -->
+          <div class="flex items-center gap-4 rounded-3xl bg-primary p-5 shadow-card sm:p-6">
+            <span
+              class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-primary"
+            >
+              <app-icon name="calendar" [size]="22" />
+            </span>
+            <p class="min-w-0">
+              <span class="block text-2xl font-extrabold text-surface">2 à 3 semaines</span>
+              <span class="block text-sm leading-snug text-surface/80">
+                pour une première version utilisable par vos équipes
+              </span>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -178,10 +178,5 @@ export class Hero {
       title: '5 h gagnées chaque semaine',
       text: 'pour le travail qui compte vraiment',
     },
-  ];
-
-  protected readonly stats = [
-    { value: '7+ ans', label: "d'expérience" },
-    { value: '2 à 3 sem.', label: 'pour une première version' },
   ];
 }
