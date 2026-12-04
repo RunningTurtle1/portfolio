@@ -12,8 +12,8 @@ import { SectionHeading } from './section-heading';
         <app-section-heading
           headingId="method-title"
           eyebrow="Méthode de travail"
-          title="Un outil utilisable en quelques semaines"
-          intro="Un cadre simple, un budget fixé à l’avance et des résultats visibles très tôt."
+          title="Comment se déroule un projet"
+          intro="Du premier échange à la mise en ligne : un cadre simple, un budget fixé à l’avance et une première version utilisable en 2 à 3 semaines."
         />
 
         <ol class="relative mt-12 grid gap-6 lg:grid-cols-3">

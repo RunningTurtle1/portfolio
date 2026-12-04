@@ -13,8 +13,8 @@ import { SectionHeading } from './section-heading';
         <app-section-heading
           headingId="services-title"
           eyebrow="Services"
-          title="Ce que je peux faire pour vous"
-          intro="Je pars de vos problèmes du quotidien et je raisonne comme un gestionnaire : combien de temps et d’argent ce processus vous coûte-t-il ? Puis je livre un outil qui en fait gagner à vos équipes, dès les premières semaines."
+          title="Trois façons de reprendre ce temps"
+          intro="Automatiser vos tâches répétitives, refaire votre site ou accélérer une application existante. Chaque service est proposé au forfait : vous connaissez le prix avant de démarrer."
         />
 
         <div class="mt-12 grid gap-6 lg:grid-cols-3">
