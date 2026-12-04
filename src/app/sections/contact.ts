@@ -40,16 +40,8 @@ import { Icon } from '../shared/icon';
             <app-icon name="mail" [size]="20" />
             Contactez-moi, on discute
           </button>
-          <p class="mt-5 text-text-muted">
-            ou écrivez-moi directement à
-            <a
-              [href]="mailto"
-              class="font-semibold text-secondary-dark underline-offset-4 hover:underline"
-              >{{ email }}</a
-            >
-          </p>
           @if (links.length) {
-            <p class="mt-3 text-text-muted">
+            <p class="mt-5 text-text-muted">
               Retrouvez-moi aussi sur
               @for (link of links; track link.label; let last = $last) {
                 <a
@@ -79,8 +71,6 @@ import { Icon } from '../shared/icon';
 })
 export class Contact {
   protected readonly contact = inject(ContactDialog);
-  protected readonly email = SITE.email;
-  protected readonly mailto = `mailto:${SITE.email}`;
   protected readonly reassurance = [
     'Premier échange offert (30 min)',
     'Devis au forfait',
