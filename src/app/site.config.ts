@@ -8,6 +8,16 @@ export const SITE = {
    * et og:url (référencement).
    */
   url: '',
+  /**
+   * EmailJS (formulaire de contact) : identifiants du compte EmailJS
+   * (Email Services → Service ID, Email Templates → Template ID, Account → Public Key).
+   * Tant qu'ils sont vides, l'envoi échoue et le modal propose l'adresse mail à la place.
+   */
+  emailjs: {
+    serviceId: 'service_umfgzua',
+    templateId: 'template_e3so0h8',
+    publicKey: 'bjHfACkMyUFDncpsU',
+  },
   /** Liens externes : laisser vide pour les masquer. */
   links: {
     linkedin: 'https://www.linkedin.com/in/camille-hayot-a77589148/',

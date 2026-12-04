@@ -12,6 +12,11 @@ html {
   scroll-padding-top: 5rem; // hauteur de l'en-tête fixe
 }
 
+// La page ne défile plus derrière un modal ouvert (formulaire de contact)
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   background-color: var(--color-background);
@@ -22,6 +27,13 @@ body {
 ::selection {
   background-color: var(--color-accent-light);
   color: var(--color-primary);
+}
+
+// Tailwind 4 remet le curseur par défaut sur les boutons : main sur tout ce qui est cliquable
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+select:not(:disabled) {
+  cursor: pointer;
 }
 
 :focus-visible {

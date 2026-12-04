@@ -118,9 +118,10 @@ Accueil (accroche + appel à l'action), Services, Études de cas, Méthode de tr
 - [ ] Nom de domaine
 - [ ] Lien LinkedIn / Malt / GitHub
 - [x] Email de contact : hayotcamille@gmail.com (bouton principal « Contactez-moi, on discute »)
-- [ ] Formulaire de contact dans un **modal** : chaque bouton de contact ouvre le modal, le visiteur
-  y renseigne ses coordonnées puis écrit son message (pas de simple lien mailto).
-  Outil d'envoi à décider ensemble (Tally, formulaire maison…).
+- [x] Formulaire de contact dans un **modal** (`src/app/shared/contact-modal.ts`) : chaque bouton
+  de contact l'ouvre, le visiteur y renseigne nom, email, entreprise (facultatif), type de besoin
+  et message. Envoi par **EmailJS** depuis le navigateur (pas de serveur).
+- [x] Identifiants EmailJS renseignés dans `SITE.emailjs` (`src/app/site.config.ts`), accusé de réception configuré dans EmailJS
 - [ ] Autres moyens de contact (WhatsApp) ?
 
 ## Contact

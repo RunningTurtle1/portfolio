@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SITE } from '../site.config';
+import { ContactDialog } from '../shared/contact-modal';
 import { Icon } from '../shared/icon';
 
 @Component({
@@ -31,13 +32,14 @@ import { Icon } from '../shared/icon';
             sous 48 h avec une première idée de solution.
           </p>
 
-          <a
-            [href]="mailto"
+          <button
+            type="button"
             class="mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-lg font-bold text-surface shadow-card transition-colors hover:bg-primary-hover"
+            (click)="contact.open()"
           >
             <app-icon name="mail" [size]="20" />
             Contactez-moi, on discute
-          </a>
+          </button>
           <p class="mt-5 text-text-muted">
             ou écrivez-moi directement à
             <a
@@ -76,6 +78,7 @@ import { Icon } from '../shared/icon';
   `,
 })
 export class Contact {
+  protected readonly contact = inject(ContactDialog);
   protected readonly email = SITE.email;
   protected readonly mailto = `mailto:${SITE.email}`;
   protected readonly reassurance = [

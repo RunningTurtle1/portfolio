@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ContactDialog } from '../shared/contact-modal';
 import { Icon, IconName } from '../shared/icon';
 import { SectionHeading } from './section-heading';
 
@@ -83,6 +84,14 @@ import { SectionHeading } from './section-heading';
             <strong class="font-bold text-primary">Tout commence par un échange offert de 30 minutes.</strong>
             On regarde votre besoin ensemble, puis je vous envoie un devis au forfait : périmètre,
             délai et prix fixés avant de démarrer.
+            <button
+              type="button"
+              class="mt-2 inline-flex items-center gap-2 font-bold text-secondary hover:underline"
+              (click)="contact.open()"
+            >
+              Réserver mon échange
+              <app-icon name="arrow-right" [size]="18" />
+            </button>
           </span>
         </p>
         <!-- Auto-entrepreneur en franchise de TVA : à passer en « HT » si le plafond est dépassé -->
@@ -92,6 +101,8 @@ import { SectionHeading } from './section-heading';
   `,
 })
 export class Services {
+  protected readonly contact = inject(ContactDialog);
+
   protected readonly services: {
     icon: IconName;
     title: string;

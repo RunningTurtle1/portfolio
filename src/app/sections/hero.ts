@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SITE } from '../site.config';
+import { ContactDialog } from '../shared/contact-modal';
 import { Icon, IconName } from '../shared/icon';
 
 @Component({
@@ -55,13 +55,14 @@ import { Icon, IconName } from '../shared/icon';
           </ul>
 
           <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a
-              [href]="mailto"
+            <button
+              type="button"
               class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-bold text-surface shadow-soft transition-colors hover:bg-primary-hover"
+              (click)="contact.open()"
             >
               <app-icon name="mail" [size]="18" />
               Contactez-moi, on discute
-            </a>
+            </button>
             <a
               routerLink="."
               fragment="etudes-de-cas"
@@ -137,7 +138,7 @@ import { Icon, IconName } from '../shared/icon';
   `,
 })
 export class Hero {
-  protected readonly mailto = `mailto:${SITE.email}`;
+  protected readonly contact = inject(ContactDialog);
 
   protected readonly pills: { icon: IconName; label: string; featured?: boolean }[] = [
     { icon: 'zap', label: 'Automatisation', featured: true },

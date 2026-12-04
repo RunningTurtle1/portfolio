@@ -12,6 +12,7 @@ import { Method } from '../../sections/method';
 import { About } from '../../sections/about';
 import { Contact } from '../../sections/contact';
 import { SiteFooter } from '../../sections/site-footer';
+import { ContactModal } from '../../shared/contact-modal';
 
 @Component({
   selector: 'app-home-page',
@@ -28,6 +29,7 @@ import { SiteFooter } from '../../sections/site-footer';
     About,
     Contact,
     SiteFooter,
+    ContactModal,
   ],
   template: `
     <a
@@ -48,6 +50,7 @@ import { SiteFooter } from '../../sections/site-footer';
       <app-contact />
     </main>
     <app-site-footer />
+    <app-contact-modal />
   `,
 })
 export class HomePage {

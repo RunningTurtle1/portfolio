@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ContactDialog } from '../shared/contact-modal';
 import { Icon } from '../shared/icon';
 
 @Component({
@@ -42,13 +43,13 @@ import { Icon } from '../shared/icon';
         </ul>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <a
-            routerLink="/"
-            fragment="contact"
+          <button
+            type="button"
             class="hidden rounded-full bg-primary px-4 py-2 text-sm font-bold text-surface transition-colors hover:bg-primary-hover sm:inline-flex"
+            (click)="contact.open()"
           >
             Me contacter
-          </a>
+          </button>
           <button
             type="button"
             class="inline-flex size-10 items-center justify-center rounded-full text-primary md:hidden"
@@ -78,20 +79,20 @@ import { Icon } from '../shared/icon';
               </li>
             }
           </ul>
-          <a
-            routerLink="/"
-            fragment="contact"
-            class="mt-3 flex justify-center rounded-full bg-primary px-4 py-3 text-sm font-bold text-surface"
-            (click)="open.set(false)"
+          <button
+            type="button"
+            class="mt-3 flex w-full justify-center rounded-full bg-primary px-4 py-3 text-sm font-bold text-surface"
+            (click)="open.set(false); contact.open()"
           >
             Me contacter
-          </a>
+          </button>
         </div>
       }
     </header>
   `,
 })
 export class SiteHeader {
+  protected readonly contact = inject(ContactDialog);
   protected readonly open = signal(false);
   protected readonly navItems = [
     { id: 'services', label: 'Services' },

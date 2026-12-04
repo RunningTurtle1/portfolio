@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ContactDialog } from '../shared/contact-modal';
 import { Icon, IconName } from '../shared/icon';
 import { SectionHeading } from './section-heading';
 
@@ -93,14 +94,14 @@ import { SectionHeading } from './section-heading';
               le forfait est fixé avant de commencer, et vous savez dès le départ en combien de
               temps il est rentabilisé.
             </p>
-            <a
-              routerLink="."
-              fragment="contact"
-              class="mt-auto inline-flex items-center gap-2 pt-6 font-bold text-secondary hover:underline"
+            <button
+              type="button"
+              class="mt-auto inline-flex items-center gap-2 self-start pt-6 font-bold text-secondary hover:underline"
+              (click)="contact.open('Automatisation')"
             >
               Estimons votre cas ensemble
               <app-icon name="arrow-right" [size]="18" />
-            </a>
+            </button>
           </div>
         </div>
 
@@ -127,6 +128,8 @@ import { SectionHeading } from './section-heading';
   `,
 })
 export class Needs {
+  protected readonly contact = inject(ContactDialog);
+
   protected readonly stats: { value: string; label: string; source: number }[] = [
     {
       value: '89 %',
