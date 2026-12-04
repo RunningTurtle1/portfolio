@@ -116,7 +116,10 @@ Accueil (accroche + appel à l'action), Services, Études de cas, Méthode de tr
 - [ ] Nom de domaine
 - [ ] Lien LinkedIn / Malt / GitHub
 - [x] Email de contact : hayotcamille@gmail.com (bouton principal « Contactez-moi, on discute »)
-- [ ] Autres moyens de contact (formulaire, WhatsApp) ?
+- [ ] Formulaire de contact dans un **modal** : chaque bouton de contact ouvre le modal, le visiteur
+  y renseigne ses coordonnées puis écrit son message (pas de simple lien mailto).
+  Outil d'envoi à décider ensemble (Tally, formulaire maison…).
+- [ ] Autres moyens de contact (WhatsApp) ?
 
 ## Contact
 Mobile : 0695698274

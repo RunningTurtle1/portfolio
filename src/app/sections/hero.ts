@@ -72,40 +72,49 @@ import { Icon, IconName } from '../shared/icon';
           </div>
         </div>
 
-        <!-- Schéma : tâches répétitives → automatisation → temps gagné -->
+        <!-- Exemple chiffré : la douleur → ce qu'on automatise → ce que ça rapporte -->
         <div class="flex flex-col gap-4">
-          <ol
-            class="flex items-start justify-between rounded-3xl bg-surface p-6 shadow-card sm:p-8"
-          >
-            @for (step of flow; track step.label; let last = $last) {
-              <li class="flex flex-1 flex-col items-center text-center">
-                <!-- Même hauteur pour tous les ronds : libellés et pointillés alignés -->
-                <span class="flex h-16 items-center justify-center">
-                  <span
-                    class="flex items-center justify-center rounded-full"
-                    [class]="
-                      step.featured
-                        ? 'size-16 bg-accent text-primary halo-pulse halo-pulse-lg'
-                        : 'size-14 border-2 border-border bg-surface text-secondary'
-                    "
-                  >
-                    <app-icon [name]="step.icon" [size]="step.featured ? 28 : 24" />
+          <div class="rounded-3xl bg-surface p-6 shadow-card sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.12em] text-text-muted">
+              Exemple · Relances clients
+            </p>
+            <ol class="mt-5">
+              @for (step of example; track step.label; let last = $last) {
+                <li class="flex gap-4">
+                  <!-- Colonne des ronds, reliés par des pointillés verticaux -->
+                  <span class="flex w-12 shrink-0 flex-col items-center">
+                    <span
+                      class="flex size-12 shrink-0 items-center justify-center rounded-full"
+                      [class]="
+                        step.featured
+                          ? 'halo-pulse bg-accent text-primary'
+                          : 'border-2 border-border bg-surface text-secondary'
+                      "
+                    >
+                      <app-icon [name]="step.icon" [size]="22" />
+                    </span>
+                    @if (!last) {
+                      <span
+                        aria-hidden="true"
+                        class="my-2 min-h-4 flex-1 border-l-2 border-dashed border-secondary/40"
+                      ></span>
+                    }
                   </span>
-                </span>
-                <span
-                  class="mt-5 text-sm font-semibold leading-snug"
-                  [class]="step.featured ? 'text-primary' : 'text-text-muted'"
-                >
-                  {{ step.label }}
-                </span>
-              </li>
-              @if (!last) {
-                <li aria-hidden="true" class="flex h-16 shrink-0 items-center">
-                  <span class="block w-6 border-t-2 border-dashed border-secondary/40 sm:w-10"></span>
+                  <span class="min-w-0 pt-1" [class.pb-4]="!last">
+                    <span class="block text-xs font-bold uppercase tracking-[0.12em] text-text-muted">
+                      {{ step.label }}
+                    </span>
+                    <span class="mt-0.5 block font-extrabold text-primary">{{ step.title }}</span>
+                    <span class="block text-sm leading-snug text-text-muted">{{ step.text }}</span>
+                  </span>
                 </li>
               }
-            }
-          </ol>
+            </ol>
+            <p class="mt-5 rounded-2xl bg-background-alt p-4 text-center">
+              <span class="block text-sm font-semibold text-text-muted">Soit environ</span>
+              <span class="block text-2xl font-extrabold text-primary">7 900 € par an</span>
+            </p>
+          </div>
 
           <dl class="grid grid-cols-2 gap-4">
             @for (stat of stats; track stat.label) {
@@ -139,11 +148,36 @@ export class Hero {
   /** Stack principale, en second plan sous l'accroche. */
   protected readonly stack = ['Angular', 'Vue.js', 'TypeScript', 'Node.js', 'PHP / Laravel'];
 
-  /** Schéma : tâches répétitives → automatisation → temps gagné. */
-  protected readonly flow: { icon: IconName; label: string; featured?: boolean }[] = [
-    { icon: 'clock', label: 'Tâches répétitives' },
-    { icon: 'zap', label: 'Automatisation', featured: true },
-    { icon: 'trending-up', label: 'Temps gagné' },
+  /**
+   * Exemple chiffré : la douleur, ce qu'on automatise, ce que ça rapporte.
+   * Mêmes chiffres que l'exemple de rentabilité de « Vos enjeux » (5 h × 45 sem. × 35 €/h).
+   */
+  protected readonly example: {
+    icon: IconName;
+    label: string;
+    title: string;
+    text: string;
+    featured?: boolean;
+  }[] = [
+    {
+      icon: 'clock',
+      label: 'Avant',
+      title: '5 h par semaine',
+      text: 'à écrire et suivre les relances à la main',
+    },
+    {
+      icon: 'zap',
+      label: 'Automatisation',
+      title: 'Les relances partent seules',
+      text: 'au bon moment, et vous voyez qui a payé',
+      featured: true,
+    },
+    {
+      icon: 'trending-up',
+      label: 'Après',
+      title: '5 h gagnées chaque semaine',
+      text: 'pour le travail qui compte vraiment',
+    },
   ];
 
   protected readonly stats = [
