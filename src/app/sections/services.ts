@@ -33,7 +33,7 @@ import { SectionHeading } from './section-heading';
                 class="flex size-12 items-center justify-center rounded-2xl"
                 [class]="
                   service.featured
-                    ? 'bg-accent text-primary ring-4 ring-accent-light'
+                    ? 'bg-accent text-primary halo-pulse'
                     : 'bg-background-alt text-secondary'
                 "
               >

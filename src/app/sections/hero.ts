@@ -12,7 +12,7 @@ import { Icon, IconName } from '../shared/icon';
       <div class="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <p class="text-sm font-bold uppercase tracking-[0.14em] text-text-muted">
-            Camille Hayot · Développeur indépendant
+            Camille Hayot · Développeur full stack indépendant
           </p>
           <h1
             id="hero-title"
@@ -28,20 +28,26 @@ import { Icon, IconName } from '../shared/icon';
             Formé à la comptabilité et au contrôle de gestion, je conçois des outils pensés pour
             votre rentabilité et votre trésorerie, pas seulement pour la technique.
           </p>
+          <p class="mt-3 text-sm font-semibold text-text-muted">
+            @for (tech of stack; track tech; let last = $last) {
+              <span class="whitespace-nowrap">{{ tech }}</span>@if (!last) { · }
+            }
+          </p>
 
-          <ul class="mt-8 flex flex-wrap gap-3">
+          <!-- Services : icône + texte, sans cadre, pour ne pas ressembler à des boutons -->
+          <ul class="mt-8 flex flex-wrap gap-x-7 gap-y-4">
             @for (pill of pills; track pill.label) {
-              <li
-                class="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold sm:text-base"
-                [class]="
-                  pill.featured
-                    ? 'border-accent bg-accent text-primary'
-                    : 'border-border bg-surface text-primary'
-                "
-              >
-                @if (pill.featured) {
-                  <app-icon [name]="pill.icon" [size]="18" />
-                }
+              <li class="inline-flex items-center gap-2.5 text-sm font-bold text-primary sm:text-base">
+                <span
+                  class="flex size-8 shrink-0 items-center justify-center rounded-full"
+                  [class]="
+                    pill.featured
+                      ? 'halo-pulse bg-accent text-primary'
+                      : 'bg-surface text-secondary shadow-soft'
+                  "
+                >
+                  <app-icon [name]="pill.icon" [size]="16" />
+                </span>
                 {{ pill.label }}
               </li>
             }
@@ -77,7 +83,7 @@ import { Icon, IconName } from '../shared/icon';
                   class="flex items-center justify-center rounded-full"
                   [class]="
                     step.featured
-                      ? 'size-16 bg-accent text-primary ring-8 ring-accent-light'
+                      ? 'size-16 bg-accent text-primary halo-pulse halo-pulse-lg'
                       : 'size-14 border-2 border-border bg-surface text-secondary'
                   "
                 >
@@ -145,6 +151,9 @@ export class Hero {
     { icon: 'monitor', label: 'Refonte de site web' },
     { icon: 'gauge', label: 'Optimisation' },
   ];
+
+  /** Stack principale, en second plan sous l'accroche. */
+  protected readonly stack = ['Angular', 'Vue.js', 'TypeScript', 'Node.js', 'PHP / Laravel'];
 
   /** Schéma : tâches répétitives → automatisation → temps gagné. */
   protected readonly flow: { icon: IconName; label: string; featured?: boolean }[] = [

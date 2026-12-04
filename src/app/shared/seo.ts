@@ -2,7 +2,7 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { SITE } from '../site.config';
 
-const TITLE = 'Camille Hayot · Développeur indépendant · Automatisation et applications métier';
+const TITLE = 'Camille Hayot · Développeur full stack indépendant · Automatisation et applications métier';
 const DESCRIPTION =
   "Développeur full stack indépendant depuis plus de 7 ans. J'automatise vos processus et je crée vos applications métier sur mesure, au forfait et 100 % à distance. Première version en 2 à 3 semaines.";
 

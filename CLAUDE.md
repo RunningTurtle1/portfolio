@@ -3,7 +3,7 @@
 ## Objectif du site
 Site vitrine / portfolio personnel pour développer mon activité freelance.
 Cible principale : **dirigeants de PME et responsables métier** (pas des recruteurs techniques).
-Le site doit les convaincre de me confier un projet au **forfait**, en **100 % remote**.
+Le site doit les convaincre de me confier un projet au **forfait**.
 
 Inspiration visuelle : https://tahatoufik.dev/fr (design épuré, sections claires).
 Ne pas copier le contenu ni le design à l'identique : s'en inspirer pour la structure et l'ambiance.
@@ -40,7 +40,9 @@ textuelles** (problème → solution → impact), avec schémas d'architecture o
 ## Arguments commerciaux
 - Première version utilisable livrée en **2 à 3 semaines** (préciser ce que contient une « première version »)
 - Missions au forfait, périmètre et budget fixés
-- 100 % remote, en français ou en anglais
+- 100 % remote, en français ou en anglais : à mentionner **uniquement dans « À propos »**,
+  jamais dans le hero, les services ou la méthode (critère qui peut faire fuir des prospects
+  avec qui un compromis aurait été possible)
 - Missions de quelques jours à quelques mois
 - Client propriétaire de sa solution après livraison
 - Suivi de maintenance optionnel

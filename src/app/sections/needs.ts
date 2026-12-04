@@ -76,7 +76,7 @@ import { SectionHeading } from './section-heading';
           <!-- Exemple de rentabilité -->
           <div class="flex flex-col rounded-3xl border border-accent bg-surface p-7 shadow-card sm:p-8">
             <span
-              class="flex size-12 items-center justify-center rounded-2xl bg-accent text-primary ring-4 ring-accent-light"
+              class="flex size-12 items-center justify-center rounded-2xl bg-accent text-primary halo-pulse"
             >
               <app-icon name="trending-up" [size]="24" />
             </span>

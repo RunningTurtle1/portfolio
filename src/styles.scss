@@ -36,8 +36,34 @@ body {
   background-size: 22px 22px;
 }
 
+// Halo vert qui s'étend de 4 px et se replie doucement, identique sur tout le site.
+// .halo-pulse : halo de 4 px ; ajouter .halo-pulse-lg pour un halo de 8 px.
+.halo-pulse {
+  --halo-size: 4px;
+  box-shadow: 0 0 0 var(--halo-size) var(--color-accent-light);
+  animation: halo-pulse 2.4s ease-in-out infinite;
+}
+
+.halo-pulse-lg {
+  --halo-size: 8px;
+}
+
+@keyframes halo-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 var(--halo-size) var(--color-accent-light);
+  }
+  50% {
+    box-shadow: 0 0 0 calc(var(--halo-size) + 4px) var(--color-accent-light);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .halo-pulse {
+    animation: none;
   }
 }

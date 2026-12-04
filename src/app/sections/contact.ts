@@ -13,7 +13,7 @@ import { Icon } from '../shared/icon';
           class="dot-panel relative overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-12 sm:py-20"
         >
           <div
-            class="mx-auto flex size-16 items-center justify-center rounded-full bg-accent text-primary ring-8 ring-accent-light"
+            class="mx-auto flex size-16 items-center justify-center rounded-full bg-accent text-primary halo-pulse halo-pulse-lg"
           >
             <app-icon name="mail" [size]="28" />
           </div>

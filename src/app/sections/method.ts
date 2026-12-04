@@ -30,7 +30,7 @@ import { SectionHeading } from './section-heading';
                 class="flex items-center justify-center rounded-full"
                 [class]="
                   i === 1
-                    ? 'size-16 bg-accent text-primary ring-8 ring-accent-light'
+                    ? 'size-16 bg-accent text-primary halo-pulse halo-pulse-lg'
                     : 'size-14 border-2 border-border bg-surface text-secondary'
                 "
               >
