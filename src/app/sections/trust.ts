@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CLIENTS } from '../site.config';
+import { imageUrl } from '../shared/image-url';
 
 /** Bandeau « Ils m'ont fait confiance » : logos (ou noms, en attendant les logos). */
 @Component({
@@ -20,7 +21,7 @@ import { CLIENTS } from '../site.config';
               <li>
                 @if (client.logo) {
                   <img
-                    [src]="client.logo"
+                    [src]="imageUrl(client.logo)"
                     [alt]="client.name"
                     loading="lazy"
                     class="h-9 w-auto opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0"
@@ -40,4 +41,5 @@ import { CLIENTS } from '../site.config';
 })
 export class Trust {
   protected readonly clients = CLIENTS;
+  protected readonly imageUrl = imageUrl;
 }

@@ -1,6 +1,13 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { SITE } from '../site.config';
+import { imageUrl } from './image-url';
+
+/** URL absolue de l'image, ou '' si l'origine des images n'est pas définie (développement). */
+function absoluteImageUrl(path: string): string {
+  const url = imageUrl(path);
+  return /^https?:\/\//.test(url) ? url : '';
+}
 
 /** Réglages de l'accueil, utilisés par défaut. */
 const HOME = {
@@ -42,20 +49,21 @@ export class Seo {
     this.document.head.querySelectorAll('[data-seo]').forEach((el) => el.remove());
     if (page.person) this.addPersonData();
 
+    // og:image doit être une URL absolue : seulement quand l'origine des images est définie (production).
+    const ogImage = absoluteImageUrl('images/camille-hayot-og.jpg');
+    if (ogImage) this.meta.updateTag({ property: 'og:image', content: ogImage });
+
     if (!SITE.url) return;
 
     const pageUrl = `${SITE.url}${page.path}`;
     this.meta.updateTag({ property: 'og:url', content: pageUrl });
-    this.meta.updateTag({
-      property: 'og:image',
-      content: `${SITE.url}/images/camille-hayot-og.jpg`,
-    });
     this.addLink({ rel: 'canonical', href: pageUrl });
   }
 
   /** Données structurées schema.org « Person » : nom, métier, liens vers les profils. */
   private addPersonData(): void {
     const sameAs = Object.values(SITE.links).filter((url) => !!url);
+    const image = absoluteImageUrl('images/camille-hayot.webp');
     const data = {
       '@context': 'https://schema.org',
       '@type': 'Person',
@@ -65,7 +73,8 @@ export class Seo {
         'Automatisation de processus et applications métier sur mesure pour les PME, au forfait.',
       knowsLanguage: ['fr', 'en'],
       alumniOf: ['Université Paris Nanterre', 'OpenClassrooms'],
-      ...(SITE.url ? { url: `${SITE.url}/a-propos`, image: `${SITE.url}/images/camille-hayot.webp` } : {}),
+      ...(SITE.url ? { url: `${SITE.url}/a-propos` } : {}),
+      ...(image ? { image } : {}),
       ...(sameAs.length ? { sameAs } : {}),
     };
     const script = this.document.createElement('script');
