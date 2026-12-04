@@ -29,7 +29,7 @@ import { SectionHeading } from './section-heading';
           <p class="mt-5 max-w-2xl text-lg leading-relaxed text-text">
             Je suis Camille Hayot, développeur full stack indépendant depuis plus de 7 ans. Je
             conçois des applications métier sur mesure et j’automatise les processus qui font perdre
-            du temps aux équipes.
+            du temps aux équipes. Je travaille à distance, en français ou en anglais.
           </p>
           <p class="mt-5 max-w-2xl text-lg leading-relaxed text-text">
             Avant le code, j’ai étudié la comptabilité et le contrôle de gestion. Je comprends vos

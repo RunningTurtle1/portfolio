@@ -141,9 +141,9 @@ export class Method {
       text: 'Périmètre et budget fixés avant de démarrer. Sans surprise.',
     },
     {
-      icon: 'globe',
-      title: '100 % à distance',
-      text: 'En français ou en anglais, avec des points réguliers.',
+      icon: 'clock',
+      title: 'Des points réguliers',
+      text: 'Vous suivez l’avancement à chaque étape, en français ou en anglais.',
     },
     {
       icon: 'calendar',

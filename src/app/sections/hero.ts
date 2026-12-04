@@ -73,56 +73,41 @@ import { Icon, IconName } from '../shared/icon';
         </div>
 
         <!-- Schéma : tâches répétitives → automatisation → temps gagné -->
-        <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-4">
           <ol
             class="flex items-start justify-between rounded-3xl bg-surface p-6 shadow-card sm:p-8"
           >
             @for (step of flow; track step.label; let last = $last) {
               <li class="flex flex-1 flex-col items-center text-center">
-                <span
-                  class="flex items-center justify-center rounded-full"
-                  [class]="
-                    step.featured
-                      ? 'size-16 bg-accent text-primary halo-pulse halo-pulse-lg'
-                      : 'size-14 border-2 border-border bg-surface text-secondary'
-                  "
-                >
-                  <app-icon [name]="step.icon" [size]="step.featured ? 28 : 24" />
+                <!-- Même hauteur pour tous les ronds : libellés et pointillés alignés -->
+                <span class="flex h-16 items-center justify-center">
+                  <span
+                    class="flex items-center justify-center rounded-full"
+                    [class]="
+                      step.featured
+                        ? 'size-16 bg-accent text-primary halo-pulse halo-pulse-lg'
+                        : 'size-14 border-2 border-border bg-surface text-secondary'
+                    "
+                  >
+                    <app-icon [name]="step.icon" [size]="step.featured ? 28 : 24" />
+                  </span>
                 </span>
                 <span
-                  class="mt-4 text-sm font-semibold leading-snug"
+                  class="mt-5 text-sm font-semibold leading-snug"
                   [class]="step.featured ? 'text-primary' : 'text-text-muted'"
                 >
                   {{ step.label }}
                 </span>
               </li>
               @if (!last) {
-                <li
-                  aria-hidden="true"
-                  class="mt-7 h-0 w-6 shrink-0 border-t-2 border-dashed border-secondary/40 sm:w-10"
-                ></li>
+                <li aria-hidden="true" class="flex h-16 shrink-0 items-center">
+                  <span class="block w-6 border-t-2 border-dashed border-secondary/40 sm:w-10"></span>
+                </li>
               }
             }
           </ol>
 
-          <a
-            [href]="mailto"
-            class="group flex items-center gap-4 rounded-3xl bg-surface p-5 shadow-card transition-transform hover:-translate-y-0.5 sm:p-6"
-          >
-            <span
-              class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-background-alt text-secondary"
-            >
-              <app-icon name="mail" [size]="22" />
-            </span>
-            <span class="min-w-0">
-              <span class="block font-bold text-primary">Contactez-moi, on discute !</span>
-              <span class="block truncate font-semibold text-secondary group-hover:underline">{{
-                email
-              }}</span>
-            </span>
-          </a>
-
-          <dl class="grid grid-cols-3 gap-3">
+          <dl class="grid grid-cols-2 gap-4">
             @for (stat of stats; track stat.label) {
               <div class="rounded-2xl bg-surface/80 p-4 text-center">
                 <dt class="sr-only">{{ stat.label }}</dt>
@@ -143,7 +128,6 @@ import { Icon, IconName } from '../shared/icon';
   `,
 })
 export class Hero {
-  protected readonly email = SITE.email;
   protected readonly mailto = `mailto:${SITE.email}`;
 
   protected readonly pills: { icon: IconName; label: string; featured?: boolean }[] = [
@@ -165,6 +149,5 @@ export class Hero {
   protected readonly stats = [
     { value: '7+ ans', label: "d'expérience" },
     { value: '2 à 3 sem.', label: 'pour une première version' },
-    { value: '100 %', label: 'à distance, au forfait' },
   ];
 }
