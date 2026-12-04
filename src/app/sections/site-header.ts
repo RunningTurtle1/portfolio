@@ -32,8 +32,8 @@ import { Icon } from '../shared/icon';
           @for (item of navItems; track item.id) {
             <li>
               <a
-                routerLink="/"
-                [fragment]="item.id"
+                [routerLink]="item.path ?? '/'"
+                [fragment]="item.path ? undefined : item.id"
                 class="text-sm font-semibold text-text-muted transition-colors hover:text-primary"
               >
                 {{ item.label }}
@@ -69,8 +69,8 @@ import { Icon } from '../shared/icon';
             @for (item of navItems; track item.id) {
               <li>
                 <a
-                  routerLink="/"
-                  [fragment]="item.id"
+                  [routerLink]="item.path ?? '/'"
+                  [fragment]="item.path ? undefined : item.id"
                   class="block py-3 text-base font-semibold text-primary"
                   (click)="open.set(false)"
                 >
@@ -94,10 +94,11 @@ import { Icon } from '../shared/icon';
 export class SiteHeader {
   protected readonly contact = inject(ContactDialog);
   protected readonly open = signal(false);
-  protected readonly navItems = [
+  protected readonly navItems: { id: string; label: string; path?: string }[] = [
     { id: 'services', label: 'Services' },
     { id: 'etudes-de-cas', label: 'Études de cas' },
     { id: 'methode', label: 'Méthode' },
-    { id: 'a-propos', label: 'À propos' },
+    // Page dédiée plutôt qu'une ancre de l'accueil
+    { id: 'a-propos', label: 'À propos', path: '/a-propos' },
   ];
 }

@@ -1,11 +1,13 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Icon } from '../shared/icon';
 import { SectionHeading } from './section-heading';
 
 @Component({
   selector: 'app-about',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgOptimizedImage, SectionHeading],
+  imports: [NgOptimizedImage, RouterLink, Icon, SectionHeading],
   styleUrl: './about.scss',
   template: `
     <section id="a-propos" class="about-bg py-20 sm:py-28" aria-labelledby="about-title">
@@ -37,42 +39,17 @@ import { SectionHeading } from './section-heading';
             gain mesurable.
           </p>
 
-          <div class="mt-10 max-w-2xl">
-            <div class="rounded-3xl bg-surface p-6 shadow-card">
-              <h3 class="font-extrabold text-primary">Technologies</h3>
-              @for (group of stack; track group.label; let first = $first) {
-                <p class="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-text-muted">
-                  {{ group.label }}
-                </p>
-                <ul class="mt-2 flex flex-wrap gap-2">
-                  @for (tech of group.items; track tech) {
-                    <li
-                      class="rounded-full px-3 py-1 text-sm font-semibold"
-                      [class]="
-                        first
-                          ? 'bg-background-alt text-secondary-dark'
-                          : 'border border-border text-text-muted'
-                      "
-                    >
-                      {{ tech }}
-                    </li>
-                  }
-                </ul>
-              }
-            </div>
-          </div>
+          <a
+            routerLink="/a-propos"
+            class="mt-8 inline-flex items-center gap-2 font-bold text-secondary hover:underline"
+          >
+            Mon parcours, mon approche et mes technologies
+            <app-icon name="arrow-right" [size]="18" />
+          </a>
         </div>
       </div>
     </section>
   `,
 })
-export class About {
-  /** Le premier groupe (stack confirmée) est mis en avant. */
-  protected readonly stack = [
-    {
-      label: 'Au quotidien',
-      items: ['Angular', 'TypeScript', 'Node.js', 'Vue.js', 'PHP', 'Laravel', 'MySQL / MariaDB'],
-    },
-    { label: 'Également', items: ['NestJS', 'Express', 'Docker', 'PostgreSQL'] },
-  ];
-}
+/** Version courte sur l'accueil : le détail est sur la page /a-propos. */
+export class About {}

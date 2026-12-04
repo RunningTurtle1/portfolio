@@ -6,6 +6,10 @@ export const routes: Routes = [
     pathMatch: 'full',
     loadComponent: () => import('./pages/home/home-page').then((m) => m.HomePage),
   },
+  {
+    path: 'a-propos',
+    loadComponent: () => import('./pages/about/about-page').then((m) => m.AboutPage),
+  },
   // Anciennes adresses /fr et /en, et toute URL inconnue : retour à l'accueil.
   { path: '**', redirectTo: '' },
 ];

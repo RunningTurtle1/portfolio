@@ -2,20 +2,32 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { SITE } from '../site.config';
 
-const TITLE = 'Camille Hayot · Développeur full stack indépendant · Automatisation et applications métier';
-const DESCRIPTION =
-  "Développeur full stack indépendant depuis plus de 7 ans. J'automatise vos processus et je crée vos applications métier sur mesure, au forfait. Première version en 2 à 3 semaines.";
+/** Réglages de l'accueil, utilisés par défaut. */
+const HOME = {
+  path: '/',
+  title: 'Camille Hayot · Développeur full stack indépendant · Automatisation et applications métier',
+  description:
+    "Développeur full stack indépendant depuis plus de 7 ans. J'automatise vos processus et je crée vos applications métier sur mesure, au forfait. Première version en 2 à 3 semaines.",
+};
 
-/** Balises de référencement : titre, description, Open Graph, langue et canonical. */
+export interface SeoPage {
+  /** Chemin de la page, commençant par « / » (ex. '/a-propos'). */
+  path: string;
+  title: string;
+  description: string;
+  /** Ajoute les données structurées « Person » (aide Google à identifier l'auteur du site). */
+  person?: boolean;
+}
+
+/** Balises de référencement : titre, description, Open Graph, langue, canonical et données structurées. */
 @Injectable({ providedIn: 'root' })
 export class Seo {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private readonly document = inject(DOCUMENT);
 
-  apply(): void {
-    const title = TITLE;
-    const description = DESCRIPTION;
+  apply(page: SeoPage = HOME): void {
+    const { title, description } = page;
     this.document.documentElement.lang = 'fr';
     this.title.setTitle(title);
 
@@ -27,17 +39,40 @@ export class Seo {
     this.meta.updateTag({ property: 'og:locale', content: 'fr_FR' });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
 
+    this.document.head.querySelectorAll('[data-seo]').forEach((el) => el.remove());
+    if (page.person) this.addPersonData();
+
     if (!SITE.url) return;
 
-    const pageUrl = `${SITE.url}/`;
+    const pageUrl = `${SITE.url}${page.path}`;
     this.meta.updateTag({ property: 'og:url', content: pageUrl });
     this.meta.updateTag({
       property: 'og:image',
       content: `${SITE.url}/images/camille-hayot-og.jpg`,
     });
-
-    this.document.head.querySelectorAll('link[data-seo]').forEach((el) => el.remove());
     this.addLink({ rel: 'canonical', href: pageUrl });
+  }
+
+  /** Données structurées schema.org « Person » : nom, métier, liens vers les profils. */
+  private addPersonData(): void {
+    const sameAs = Object.values(SITE.links).filter((url) => !!url);
+    const data = {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: SITE.name,
+      jobTitle: 'Développeur full stack indépendant',
+      description:
+        'Automatisation de processus et applications métier sur mesure pour les PME, au forfait.',
+      knowsLanguage: ['fr', 'en'],
+      alumniOf: ['Université Paris Nanterre', 'OpenClassrooms'],
+      ...(SITE.url ? { url: `${SITE.url}/a-propos`, image: `${SITE.url}/images/camille-hayot.webp` } : {}),
+      ...(sameAs.length ? { sameAs } : {}),
+    };
+    const script = this.document.createElement('script');
+    script.setAttribute('type', 'application/ld+json');
+    script.setAttribute('data-seo', '');
+    script.textContent = JSON.stringify(data);
+    this.document.head.appendChild(script);
   }
 
   private addLink(attrs: Record<string, string>): void {
