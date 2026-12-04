@@ -9,26 +9,35 @@ import { Icon, IconName } from '../shared/icon';
   imports: [RouterLink, Icon],
   template: `
     <section class="dot-panel pb-16 pt-32 sm:pb-24 sm:pt-40" aria-labelledby="hero-title">
-      <div class="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
-        <div>
-          <p class="text-sm font-bold uppercase tracking-[0.14em] text-text-muted">
+      <!--
+        Mobile : les colonnes s'effacent (display: contents) et l'ordre met les chiffres en avant :
+        accroche → exemple chiffré → promesse → boutons → formation → services.
+        Ordinateur (lg) : deux colonnes, ordre normal.
+      -->
+      <div
+        class="mx-auto grid max-w-6xl items-center px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-14"
+      >
+        <div class="contents lg:block">
+          <p class="order-1 text-sm font-bold uppercase tracking-[0.14em] text-text-muted lg:order-none">
             Camille Hayot · Développeur full stack indépendant
           </p>
           <h1
             id="hero-title"
-            class="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-primary sm:text-5xl xl:text-[3.5rem]"
+            class="order-2 mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-primary sm:text-5xl lg:order-none xl:text-[3.5rem]"
           >
             Moins de temps perdu,<br />
             <span class="text-secondary">plus de valeur créée.</span>
           </h1>
-          <p class="mt-6 text-xl text-text-muted sm:text-2xl">
+          <p class="order-3 mt-6 text-xl text-text-muted sm:text-2xl lg:order-none">
             Le temps est précieux. <strong class="font-bold text-primary">Automatisez-le.</strong>
           </p>
-          <p class="mt-4 max-w-xl text-base leading-relaxed text-text sm:text-lg">
+          <p
+            class="order-7 mt-10 max-w-xl text-base leading-relaxed text-text sm:text-lg lg:order-none lg:mt-4"
+          >
             Formé à la comptabilité et au contrôle de gestion, je conçois des outils pensés pour
             votre rentabilité et votre trésorerie, pas seulement pour la technique.
           </p>
-          <p class="mt-3 text-sm font-semibold text-text-muted">
+          <p class="order-8 mt-3 text-sm font-semibold text-text-muted lg:order-none">
             <span class="whitespace-nowrap text-primary">Plus de 7 ans d’expérience&nbsp;:</span>{{ ' ' }}
             @for (tech of stack; track tech; let last = $last) {
               <span class="whitespace-nowrap">{{ tech }}</span>@if (!last) { · }
@@ -36,7 +45,7 @@ import { Icon, IconName } from '../shared/icon';
           </p>
 
           <!-- Services : icône + texte, sans cadre, pour ne pas ressembler à des boutons -->
-          <ul class="mt-8 flex flex-wrap gap-x-7 gap-y-4">
+          <ul class="order-9 mt-8 flex flex-wrap gap-x-7 gap-y-4 lg:order-none">
             @for (pill of pills; track pill.label) {
               <li class="inline-flex items-center gap-2.5 text-sm font-bold text-primary sm:text-base">
                 <span
@@ -54,7 +63,7 @@ import { Icon, IconName } from '../shared/icon';
             }
           </ul>
 
-          <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div class="order-6 mt-8 flex flex-col gap-3 sm:flex-row lg:order-none lg:mt-10">
             <button
               type="button"
               class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 font-bold text-surface shadow-soft transition-colors hover:bg-primary-hover"
@@ -75,8 +84,8 @@ import { Icon, IconName } from '../shared/icon';
         </div>
 
         <!-- Exemple chiffré : la douleur → ce qu'on automatise → ce que ça rapporte -->
-        <div class="flex flex-col gap-4">
-          <div class="rounded-3xl bg-surface p-6 shadow-card sm:p-8">
+        <div class="contents lg:flex lg:flex-col lg:gap-4">
+          <div class="order-4 mt-8 rounded-3xl bg-surface p-6 shadow-card sm:p-8 lg:order-none lg:mt-0">
             <p class="text-xs font-bold uppercase tracking-[0.12em] text-text-muted">
               Exemple · Relances clients
             </p>
@@ -119,7 +128,9 @@ import { Icon, IconName } from '../shared/icon';
           </div>
 
           <!-- La promesse : une première version en 2 à 3 semaines -->
-          <div class="flex items-center gap-4 rounded-3xl bg-primary p-5 shadow-card sm:p-6">
+          <div
+            class="order-5 mt-4 flex items-center gap-4 rounded-3xl bg-primary p-5 shadow-card sm:p-6 lg:order-none lg:mt-0"
+          >
             <span
               class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-primary"
             >

@@ -45,7 +45,7 @@ import { Icon } from '../shared/icon';
         <div class="flex items-center gap-2 sm:gap-3">
           <button
             type="button"
-            class="hidden rounded-full bg-primary px-4 py-2 text-sm font-bold text-surface transition-colors hover:bg-primary-hover sm:inline-flex"
+            class="inline-flex whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-bold text-surface transition-colors hover:bg-primary-hover"
             (click)="contact.open()"
           >
             Me contacter

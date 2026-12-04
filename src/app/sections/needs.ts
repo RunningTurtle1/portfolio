@@ -22,14 +22,18 @@ import { SectionHeading } from './section-heading';
           intro="Relances, ressaisies, copier-coller entre deux logiciels : dans la plupart des entreprises, ce travail se fait toujours à la main. Il prend du temps à vos équipes et laisse passer des erreurs."
         />
 
-        <!-- Chiffres clés -->
-        <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        <!-- Chiffres clés : sur mobile, chiffre à gauche et texte à droite pour tout voir d'un coup -->
+        <ul class="mt-10 grid gap-3 md:mt-12 md:grid-cols-3 md:gap-6">
           @for (stat of stats; track stat.value) {
-            <li class="rounded-3xl bg-surface p-7 shadow-card">
-              <p class="text-4xl font-extrabold tracking-tight text-primary sm:text-5xl">
+            <li
+              class="flex items-center gap-4 rounded-3xl bg-surface p-5 shadow-card md:block md:p-7"
+            >
+              <p
+                class="w-24 shrink-0 text-4xl font-extrabold tracking-tight text-primary md:w-auto md:text-5xl"
+              >
                 {{ stat.value }}
               </p>
-              <p class="mt-3 leading-relaxed text-text">
+              <p class="text-sm leading-snug text-text md:mt-3 md:text-base md:leading-relaxed">
                 {{ stat.label
                 }}<sup class="ml-0.5"
                   ><a
