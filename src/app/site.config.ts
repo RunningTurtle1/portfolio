@@ -3,11 +3,10 @@ export const SITE = {
   name: 'Camille Hayot',
   email: 'hayotcamille@gmail.com',
   /**
-   * URL publique du site, sans « / » final (ex. 'https://www.mon-domaine.fr').
-   * À renseigner une fois le nom de domaine choisi : active les balises canonical
-   * et og:url (référencement).
+   * URL publique du site, sans « / » final.
+   * Active les balises canonical et og:url (référencement).
    */
-  url: '',
+  url: 'https://camillehayot.fr',
   /**
    * EmailJS (formulaire de contact) : identifiants du compte EmailJS
    * (Email Services → Service ID, Email Templates → Template ID, Account → Public Key).

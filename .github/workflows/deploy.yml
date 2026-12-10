@@ -24,8 +24,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # Le site est servi sous https://<compte>.github.io/portfolio/ : à retirer avec un nom de domaine propre
-      - run: npx ng build --base-href /portfolio/
+      # Site servi à la racine de https://camillehayot.fr (domaine personnalisé réglé dans Settings → Pages)
+      - run: npx ng build --base-href /
       - run: cp dist/portfolio/browser/index.csr.html dist/portfolio/browser/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
