@@ -229,6 +229,17 @@ async function sendWithEmailJs(params: Record<string, string>): Promise<void> {
               <app-icon name="mail" [size]="18" />
               {{ status() === 'sending' ? 'Envoi en cours…' : 'Envoyer mon message' }}
             </button>
+
+            <!-- Information RGPD au moment de la collecte. Nouvel onglet : le message en cours est conservé. -->
+            <p class="text-sm text-text-muted">
+              Vos données servent uniquement à répondre à votre demande.
+              <a
+                href="/mentions-legales#donnees-personnelles"
+                target="_blank"
+                class="font-semibold text-secondary-dark underline"
+                >En savoir plus<span class="sr-only"> sur vos données (nouvel onglet)</span></a
+              >
+            </p>
           </form>
         }
       </div>

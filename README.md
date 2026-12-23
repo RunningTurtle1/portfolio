@@ -16,6 +16,8 @@ Angular 22 · SSR avec pré-rendu (HTML statique) · Tailwind CSS v4 + SCSS · s
 | Textes d’une section           | `src/app/sections/<section>.ts` (template, ou listes dans le composant) |
 | Couleurs (seule source)        | `src/styles/_colors.scss`                                               |
 | Domaine, email, liens externes | `src/app/site.config.ts`                                                |
+| Mentions légales (identité)    | `SITE.legal` dans `src/app/site.config.ts`                              |
+| Mentions légales (textes)      | `src/app/pages/legal/legal-page.ts`                                     |
 | Sections de la page            | `src/app/sections/*.ts`                                                 |
 | Photo                          | `public/images/camille-hayot.webp`                                      |
 

@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SITE } from '../site.config';
 
 @Component({
   selector: 'app-site-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink],
   template: `
     <footer class="border-t border-border py-10 font-sans">
       <div
@@ -29,6 +31,9 @@ import { SITE } from '../site.config';
               </li>
             }
           </ul>
+          <a routerLink="/mentions-legales" class="hover:text-primary hover:underline"
+            >Mentions légales et données personnelles</a
+          >
           <p>© {{ year }} Camille Hayot. Tous droits réservés.</p>
         </div>
       </div>
