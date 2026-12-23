@@ -1,12 +1,10 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { SITE } from '../site.config';
-import { imageUrl } from './image-url';
 
-/** URL absolue de l'image, ou '' si l'origine des images n'est pas définie (développement). */
+/** URL absolue de l'image (exigée par les réseaux sociaux), ou '' si l'URL du site n'est pas définie. */
 function absoluteImageUrl(path: string): string {
-  const url = imageUrl(path);
-  return /^https?:\/\//.test(url) ? url : '';
+  return SITE.url ? `${SITE.url}/${path}` : '';
 }
 
 /** Réglages de l'accueil, utilisés par défaut. */
@@ -49,7 +47,7 @@ export class Seo {
     this.document.head.querySelectorAll('[data-seo]').forEach((el) => el.remove());
     if (page.person) this.addPersonData();
 
-    // og:image doit être une URL absolue : seulement quand l'origine des images est définie (production).
+    // og:image doit être une URL absolue : seulement quand l'URL du site est définie.
     const ogImage = absoluteImageUrl('images/camille-hayot-og.jpg');
     if (ogImage) this.meta.updateTag({ property: 'og:image', content: ogImage });
 
